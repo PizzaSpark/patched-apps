@@ -1,0 +1,10 @@
+/work/
+/site/
+__pycache__/
+*.apk
+*.apkm
+*.xapk
+*.mpp
+*.jar
+build.log
+issue.md

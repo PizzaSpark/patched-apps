@@ -1,0 +1,19 @@
+name: Problem with an app
+description: It won't install, open or update
+body:
+  - type: dropdown
+    id: app
+    attributes: { label: App, options: [YouTube, YouTube Music, TikTok, X, Instagram] }
+    validations: { required: true }
+  - type: input
+    id: release
+    attributes: { label: Release, placeholder: youtube-v21.35.448-p2.8.0 }
+    validations: { required: true }
+  - type: input
+    id: phone
+    attributes: { label: Phone and Android version, placeholder: Pixel 8a, Android 16 }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What happens?, description: Include the exact error message if there is one. }
+    validations: { required: true }

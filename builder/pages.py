@@ -1,0 +1,148 @@
+"""Generates everything users click: README table, Obtainium imports and the download page."""
+import html
+import json
+import re
+import shutil
+from datetime import date
+from urllib.parse import quote
+
+from .common import ROOT, log
+from .releases import all_releases, by_app, update_history
+
+START, END = "<!-- apps:start -->", "<!-- apps:end -->"
+REDIRECT = "https://apps.obtainium.imranr.dev/redirect?r="
+
+
+def obtainium_app(config, app):
+    settings = {
+        "includePrereleases": False,
+        "fallbackToOlderReleases": True,
+        # Titles look like "YouTube 21.35.448 (patches 2.8.0)"; the digit keeps YouTube and YouTube Music apart.
+        "filterReleaseTitlesByRegEx": f"^{app['name']} [0-9]",
+        "apkFilterRegEx": f"^{app['key']}-(arm64-v8a|armeabi-v7a|x86_64|x86)\\.apk$",
+        "autoApkFilterByArch": True,
+        # The tag is the version: it also changes when only the patches are updated.
+        "versionDetection": False,
+        "appName": f"{app['name']} ({app['patches_name']})",
+    }
+    return {
+        "id": app["installed_package"],
+        "url": f"https://github.com/{config['repo']}",
+        "author": config["repo"].split("/")[0],
+        "name": settings["appName"],
+        "preferredApkIndex": 0,
+        "additionalSettings": json.dumps(settings, separators=(",", ":")),
+        "overrideSource": "GitHub",
+    }
+
+
+def deep_link(kind, data):
+    return f"{REDIRECT}obtainium://{kind}/{quote(json.dumps(data, separators=(',', ':')), safe='')}"
+
+
+def latest(config, releases):
+    """Newest release per app, with a download link per ABI."""
+    grouped = by_app(config, releases)
+    result = {}
+    for key, entries in grouped.items():
+        if not entries:
+            continue
+        (_, version, patches, _), release = entries[0]
+        result[key] = {
+            "version": version, "patches": patches, "page": release["html_url"], "date": release["published_at"][:10],
+            "files": {a["name"].removeprefix(key + "-").removesuffix(".apk"): (a["browser_download_url"], a["size"])
+                      for a in release["assets"] if a["name"].endswith(".apk")},
+        }
+    return result
+
+
+def readme_table(config, current):
+    lines = ["| App | Version | Get updates | Download |", "| --- | --- | --- | --- |"]
+    for key, app in config["apps"].items():
+        now = current.get(key)
+        button = (f"[![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-6750A4?style=for-the-badge)]"
+                  f"({deep_link('app', obtainium_app(config, app))})")
+        name = f"**{app['name']}**<br>[{app['patches_name']}](https://github.com/{app['patches']})"
+        if now:
+            files = " · ".join(f"[{abi}]({url})" for abi, (url, _) in sorted(now["files"].items()))
+            lines.append(f"| {name} | [{now['version']}]({now['page']})<br>patches {now['patches']}<br>"
+                         f"{now['date']} | {button} | {files} |")
+        else:
+            lines.append(f"| {name} | First build pending | {button} | |")
+    everything = deep_link("apps", [obtainium_app(config, a) for a in config["apps"].values()])
+    lines += ["", f"**[Add all {len(config['apps'])} apps to Obtainium]({everything})**"]
+    return "\n".join(lines)
+
+
+ABI_NAMES = {"arm64-v8a": "Most phones", "armeabi-v7a": "Older 32-bit phones", "x86_64": "Emulators", "x86": "Old emulators"}
+
+
+def icon(key):
+    path = ROOT / "docs" / "site" / "icons" / f"{key}.svg"
+    if not path.exists():
+        return ""
+    drawing = re.search(r"<path.*/>", path.read_text(encoding="utf-8"), re.S)
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true">{drawing[0]}</svg>' if drawing else ""
+
+
+def paint(app):
+    """The app's two glow colours and its icon colour, as CSS variables."""
+    colors = app.get("colors", ["#4f8a8b", "#f2b872"])
+    return html.escape(";".join(f"--{name}:{color}" for name, color in zip("abt", colors)))
+
+
+def card(config, key, app, now):
+    e = html.escape
+    files, status = "", "First build is on its way"
+    if now:
+        order = sorted(now["files"].items(), key=lambda f: list(ABI_NAMES).index(f[0]) if f[0] in ABI_NAMES else 99)
+        files = "".join(f'<a class="file" href="{e(url)}"><b>Download APK</b>'
+                        f'<span>{e(ABI_NAMES.get(abi, abi))}, {round(size / 10**6)} MB</span></a>'
+                        for abi, (url, size) in order)
+        status = (f'<a href="{e(now["page"])}">{e(now["version"])}</a>, '
+                  f'<time datetime="{e(now["date"])}">{date.fromisoformat(now["date"]):%d %b %Y}</time>')
+    # Same package name as the official app, so Android refuses to replace one with the other.
+    clash = app["installed_package"] == app["package"]
+    note = ("Needs MicroG." if app.get("needs_microg")
+            else f"Uninstall the official {app['name']} app first." if clash else "")
+    return f"""<li id="{e(key)}" style="{paint(app)}">
+<div class="card glass">
+<div class="tile">{icon(key)}</div>
+<div class="about"><h3>{e(app['name'])}</h3>
+<p>{e(app.get('about', ''))}</p>
+<p class="meta">{status}. Patches by <a href="https://github.com/{e(app['patches'])}">{e(app['patches_name'])}</a>.</p></div>
+<div class="get"><a class="add" href="{e(deep_link('app', obtainium_app(config, app)))}">Add to Obtainium<span class="sr">: {e(app['name'])}</span></a>
+{files}<p class="note">{e(note)}</p></div>
+</div></li>"""
+
+
+def site(config, current):
+    e = html.escape
+    apps = config["apps"]
+    dock = "".join(f'<a href="#{e(key)}" style="{paint(app)}"><span class="tile">{icon(key)}</span>'
+                   f'<span class="label">{e(app["name"])}</span></a>' for key, app in apps.items())
+    everything = deep_link("apps", [obtainium_app(config, a) for a in apps.values()])
+    page = (ROOT / "docs" / "site-template.html").read_text(encoding="utf-8")
+    for name, value in {
+        "cards": "\n".join(card(config, key, app, current.get(key)) for key, app in apps.items()),
+        "dock": dock, "count": str(len(apps)), "all": e(everything), "repo": e(config["repo"]),
+    }.items():
+        page = page.replace("{{" + name + "}}", value)
+    return page
+
+
+def write(config, offline=False):
+    releases = [] if offline else all_releases(config["repo"])
+    current = latest(config, releases)
+    update_history(config, releases)
+    readme = ROOT / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    before, rest = text.split(START, 1)
+    after = rest.split(END, 1)[1]
+    readme.write_text(f"{before}{START}\n{readme_table(config, current)}\n{END}{after}", encoding="utf-8", newline="\n")
+    export = {"apps": [obtainium_app(config, a) for a in config["apps"].values()]}
+    (ROOT / "obtainium" / "all-apps.json").write_text(json.dumps(export, indent=2) + "\n", encoding="utf-8", newline="\n")
+    folder = ROOT / "site"
+    shutil.copytree(ROOT / "docs" / "site", folder, dirs_exist_ok=True)
+    (folder / "index.html").write_text(site(config, current), encoding="utf-8", newline="\n")
+    log(f"Updated the README, Obtainium file and download page ({len(current)} apps published)")

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patched Apps</title>
+<meta name="description" content="Patched YouTube, YouTube Music, TikTok, X and Instagram for Android, with automatic updates through Obtainium.">
+<meta property="og:title" content="Patched Apps">
+<meta property="og:description" content="Patched Android apps that keep themselves updated.">
+<meta name="theme-color" content="#d5e6ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1a20" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2312303a'/%3E%3Ccircle cx='12' cy='13' r='6' fill='%23ff4d5e'/%3E%3Ccircle cx='20' cy='19' r='6' fill='%23ffc068' fill-opacity='.85'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Bricolage; src: url(fonts/bricolage-grotesque.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: Figtree; src: url(fonts/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --base: #d5e6ea; --wash1: #a9d3dc; --wash2: #f6d9bd; --wash3: #c3dcc9;
+  --text: #0e2229; --soft: #35505a;
+  --glass: rgb(255 255 255 / .56); --solid: #eef5f6; --inner: rgb(255 255 255 / .5);
+  --edge: rgb(255 255 255 / .85); --edge-low: rgb(255 255 255 / .25); --shade: rgb(20 60 75 / .16);
+  --button: #0e2229; --on-button: #fff; --orb: .9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --base: #0c1a20; --wash1: #14404b; --wash2: #46302a; --wash3: #17392f;
+    --text: #eff7f8; --soft: #b7cbd0;
+    --glass: rgb(18 36 43 / .62); --solid: #162a32; --inner: rgb(255 255 255 / .08);
+    --edge: rgb(255 255 255 / .3); --edge-low: rgb(255 255 255 / .06); --shade: rgb(0 0 0 / .35);
+    --button: #f2f8f9; --on-button: #0c1a20; --orb: .75;
+  }
+}
+* { box-sizing: border-box; }
+html { overflow-x: clip; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--base); color: var(--text); font: 1.0625rem/1.5 Figtree, system-ui, sans-serif; overflow-x: clip; }
+/* A fixed layer instead of background-attachment, which stutters on Android. */
+body::before { content: ""; position: fixed; inset: 0; z-index: -2; background:
+  radial-gradient(60rem 40rem at 90% -5%, var(--wash2), transparent 70%),
+  radial-gradient(50rem 45rem at -10% 25%, var(--wash1), transparent 70%),
+  radial-gradient(55rem 40rem at 100% 100%, var(--wash3), transparent 70%); }
+main { max-width: 62rem; margin: 0 auto; padding: 4.5rem 1.25rem 3rem; }
+h1, h2, h3 { font-family: Bricolage, Figtree, sans-serif; line-height: 1.08; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 8vw, 4.5rem); font-weight: 700; letter-spacing: -.035em; max-width: 12ch; }
+h2 { font-size: 1.75rem; font-weight: 650; letter-spacing: -.02em; }
+h3 { font-size: 1.5rem; font-weight: 650; letter-spacing: -.015em; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.glass { background: var(--glass); border: 1px solid; border-color: var(--edge) var(--edge-low) var(--edge-low) var(--edge);
+  box-shadow: 0 1.2rem 2.5rem -1.2rem var(--shade), inset 0 1px 0 var(--edge-low);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass { background: var(--solid); } }
+@media (prefers-reduced-transparency: reduce) { .glass { background: var(--solid); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+.tile { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 1.15rem; color: #fff;
+  background: linear-gradient(145deg, rgb(255 255 255 / .28), transparent 45%), linear-gradient(145deg, var(--t, var(--a)), color-mix(in srgb, var(--t, var(--a)) 72%, #000));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), 0 .5rem 1rem -.5rem var(--t, var(--a)); }
+.tile svg { width: 2.1rem; height: 2.1rem; fill: currentColor; }
+
+.lead { font-size: 1.2rem; color: var(--soft); max-width: 34rem; margin: 1.25rem 0 2.25rem; }
+.dock { position: relative; width: fit-content; max-width: 100%; }
+.dock::before { content: ""; position: absolute; z-index: -1; width: 11rem; height: 11rem; border-radius: 50%; right: -5.5rem; top: 1rem;
+  background: linear-gradient(145deg, #ffc068, #ff5a5f); opacity: var(--orb); }
+.dock nav { display: flex; gap: 1.1rem; border-radius: 2rem; padding: 1.1rem 1.25rem .9rem; }
+.dock a { display: grid; justify-items: center; gap: .45rem; text-decoration: none; font-size: .85rem; font-weight: 550; width: 4.6rem; text-align: center; line-height: 1.2; }
+.dock .tile { transition: transform .2s ease-out; }
+.dock a:hover .tile { transform: translateY(-4px); }
+
+.steps { list-style: none; counter-reset: s; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 1.25rem 2.5rem; grid-template-columns: repeat(3, 1fr); }
+.steps li { counter-increment: s; border-top: 2px solid var(--text); padding-top: .8rem; color: var(--soft); }
+.steps li::before { content: counter(s); font: 650 1.5rem/1 Bricolage, sans-serif; color: var(--text); display: block; margin-bottom: .5rem; }
+.steps b, .steps a { color: var(--text); font-weight: 650; }
+section { margin-top: 4.5rem; }
+
+.apps { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
+.apps > li { position: relative; isolation: isolate; scroll-margin-top: 1.5rem; }
+/* The colour behind each pane: crisp where it sticks out, frosted where the glass covers it. */
+.apps > li::before { content: ""; position: absolute; z-index: -1; width: 10rem; height: 10rem; border-radius: 50%; left: -2.4rem; top: -1.4rem;
+  background: linear-gradient(145deg, var(--b), var(--a)); opacity: var(--orb); }
+.apps > li:nth-child(even)::before { left: auto; right: 13rem; top: auto; bottom: -1.6rem; }
+.card { display: grid; grid-template-columns: auto 1fr 15.5rem; gap: 1.5rem; align-items: center; border-radius: 1.75rem; padding: 1.5rem; }
+.about p { margin-top: .4rem; max-width: 30rem; }
+.about .meta { color: var(--soft); font-size: .95rem; }
+.get { display: grid; gap: .6rem; }
+.add, .file { display: flex; min-height: 3.1rem; align-items: center; justify-content: center; border-radius: 1rem; padding: .5rem 1rem; text-decoration: none; }
+.add { background: var(--button); color: var(--on-button); font-weight: 650; transition: transform .15s ease-out; }
+.add:hover { transform: translateY(-2px); }
+.add:active { transform: none; }
+.file { flex-direction: column; background: var(--inner); border: 1px solid var(--edge-low); line-height: 1.25; }
+.file:hover b { text-decoration: underline; }
+.file b { font-weight: 600; }
+.file span, .note { font-size: .9rem; color: var(--soft); }
+.note { text-align: center; }
+.note:empty { display: none; }
+.head { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
+.head .add { padding-inline: 1.4rem; }
+
+.help { border-radius: 1.75rem; padding: .5rem 1.5rem; margin-top: 1.25rem; }
+details + details { border-top: 1px solid color-mix(in srgb, var(--text) 16%, transparent); }
+summary { cursor: pointer; padding: 1rem 0; font-weight: 650; }
+details p { color: var(--soft); max-width: 42rem; padding-bottom: 1.1rem; }
+footer { margin-top: 3rem; color: var(--soft); font-size: .95rem; }
+
+@media (max-width: 820px) {
+  .card { grid-template-columns: auto 1fr; }
+  .get { grid-column: 1 / -1; }
+  .steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  main { padding-top: 3rem; }
+  section { margin-top: 3.5rem; }
+  .dock { width: 100%; }
+  .dock::before { right: -3.5rem; top: 2.5rem; width: 9.5rem; height: 9.5rem; }
+  .dock nav { gap: .25rem; justify-content: space-between; padding: 1rem .8rem .8rem; }
+  .dock a { width: 3.7rem; font-size: .75rem; }
+  .dock .tile { width: 3.2rem; height: 3.2rem; border-radius: .95rem; }
+  .dock .tile svg { width: 1.65rem; height: 1.65rem; }
+  .card { padding: 1.25rem; gap: 1rem; align-items: start; }
+  .apps > li:nth-child(even)::before { right: -2rem; bottom: auto; top: -1.4rem; }
+  .head .add { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { overflow-x: clip; scroll-behavior: auto; } .add, .dock .tile { transition: none; } .add:hover, .dock a:hover .tile { transform: none; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Your apps, but better.</h1>
+<p class="lead">Patched Android apps, rebuilt when their patches update. Add one to Obtainium and it tells you when there's a new version.</p>
+<div class="dock"><nav class="glass" aria-label="Apps">{{dock}}</nav></div>
+</header>
+
+<section>
+<h2>Set up once</h2>
+<ol class="steps">
+<li><a href="https://github.com/ImranR98/Obtainium/releases/latest">Install Obtainium</a>. It gets the apps from here and keeps them updated.</li>
+<li>For YouTube and YouTube Music, <a href="https://github.com/MorpheApp/MicroG-RE/releases/latest">install MicroG 8.0 or newer</a>. They won't open without it.</li>
+<li>On your phone, tap <b>Add to Obtainium</b> on any app below, then install it.</li>
+</ol>
+</section>
+
+<section>
+<div class="head"><h2>Pick your apps</h2><a class="add" href="{{all}}">Add all {{count}} to Obtainium</a></div>
+<ul class="apps">
+{{cards}}
+</ul>
+</section>
+
+<section>
+<h2>If something's in the way</h2>
+<div class="help glass">
+<details><summary>"App not installed"</summary><p>The official TikTok, X or Instagram app is probably still there, and Android won't put a patched app over it. Uninstall the official one, then try again. Your account is safe, but unsent drafts are lost.</p></details>
+<details><summary>I use FiorenMas's builds</summary><p>These use the same signing key as FiorenMas's builds since late April 2026, so you can install over them and keep your data. Older builds used another key and need uninstalling once.</p></details>
+<details><summary>Which file do I download?</summary><p>"Most phones" is right for nearly every phone from the last several years. Obtainium picks the right one for you.</p></details>
+<details><summary>An app stopped working</summary><p>Older versions stay on the <a href="https://github.com/{{repo}}/releases">releases page</a>. You can also <a href="https://github.com/{{repo}}/issues">report it</a>.</p></details>
+</div>
+</section>
+
+<footer><p>Unofficial builds, not affiliated with the app makers or the patch authors. <a href="https://github.com/{{repo}}">Source code and licences</a></p></footer>
+</main>
+</body>
+</html>

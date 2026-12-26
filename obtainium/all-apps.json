@@ -1,0 +1,49 @@
+{
+  "apps": [
+    {
+      "id": "app.morphe.android.youtube",
+      "url": "https://github.com/PizzaSpark/patched-apps",
+      "author": "PizzaSpark",
+      "name": "YouTube (Morphe)",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^YouTube [0-9]\",\"apkFilterRegEx\":\"^youtube-(arm64-v8a|armeabi-v7a|x86_64|x86)\\\\.apk$\",\"autoApkFilterByArch\":true,\"versionDetection\":false,\"appName\":\"YouTube (Morphe)\"}",
+      "overrideSource": "GitHub"
+    },
+    {
+      "id": "app.morphe.android.apps.youtube.music",
+      "url": "https://github.com/PizzaSpark/patched-apps",
+      "author": "PizzaSpark",
+      "name": "YouTube Music (Morphe)",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^YouTube Music [0-9]\",\"apkFilterRegEx\":\"^youtube-music-(arm64-v8a|armeabi-v7a|x86_64|x86)\\\\.apk$\",\"autoApkFilterByArch\":true,\"versionDetection\":false,\"appName\":\"YouTube Music (Morphe)\"}",
+      "overrideSource": "GitHub"
+    },
+    {
+      "id": "com.zhiliaoapp.musically",
+      "url": "https://github.com/PizzaSpark/patched-apps",
+      "author": "PizzaSpark",
+      "name": "TikTok (Metra (icysymmetra))",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^TikTok [0-9]\",\"apkFilterRegEx\":\"^tiktok-(arm64-v8a|armeabi-v7a|x86_64|x86)\\\\.apk$\",\"autoApkFilterByArch\":true,\"versionDetection\":false,\"appName\":\"TikTok (Metra (icysymmetra))\"}",
+      "overrideSource": "GitHub"
+    },
+    {
+      "id": "com.twitter.android",
+      "url": "https://github.com/PizzaSpark/patched-apps",
+      "author": "PizzaSpark",
+      "name": "X (Piko NewX)",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^X [0-9]\",\"apkFilterRegEx\":\"^x-(arm64-v8a|armeabi-v7a|x86_64|x86)\\\\.apk$\",\"autoApkFilterByArch\":true,\"versionDetection\":false,\"appName\":\"X (Piko NewX)\"}",
+      "overrideSource": "GitHub"
+    },
+    {
+      "id": "com.instagram.android",
+      "url": "https://github.com/PizzaSpark/patched-apps",
+      "author": "PizzaSpark",
+      "name": "Instagram (Piko)",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^Instagram [0-9]\",\"apkFilterRegEx\":\"^instagram-(arm64-v8a|armeabi-v7a|x86_64|x86)\\\\.apk$\",\"autoApkFilterByArch\":true,\"versionDetection\":false,\"appName\":\"Instagram (Piko)\"}",
+      "overrideSource": "GitHub"
+    }
+  ]
+}

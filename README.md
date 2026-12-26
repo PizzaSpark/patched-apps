@@ -1,0 +1,105 @@
+# Patched Android apps
+
+YouTube, YouTube Music, TikTok, X and Instagram, already patched and ready to install without root. New builds are made automatically when the patches update, and Obtainium can keep them updated on your phone.
+
+**[Open the download page](https://pizzaspark.github.io/patched-apps/)**
+
+## Get the apps
+
+<!-- apps:start -->
+| App | Version | Get updates | Download |
+| --- | --- | --- | --- |
+| **YouTube**<br>[Morphe](https://github.com/MorpheApp/morphe-patches) | First build pending | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-6750A4?style=for-the-badge)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22app.morphe.android.youtube%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FPizzaSpark%2Fpatched-apps%22%2C%22author%22%3A%22PizzaSpark%22%2C%22name%22%3A%22YouTube%20%28Morphe%29%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5EYouTube%20%5B0-9%5D%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Eyoutube-%28arm64-v8a%7Carmeabi-v7a%7Cx86_64%7Cx86%29%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22YouTube%20%28Morphe%29%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D) | |
+| **YouTube Music**<br>[Morphe](https://github.com/MorpheApp/morphe-patches) | First build pending | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-6750A4?style=for-the-badge)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22app.morphe.android.apps.youtube.music%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FPizzaSpark%2Fpatched-apps%22%2C%22author%22%3A%22PizzaSpark%22%2C%22name%22%3A%22YouTube%20Music%20%28Morphe%29%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5EYouTube%20Music%20%5B0-9%5D%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Eyoutube-music-%28arm64-v8a%7Carmeabi-v7a%7Cx86_64%7Cx86%29%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22YouTube%20Music%20%28Morphe%29%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D) | |
+| **TikTok**<br>[Metra (icysymmetra)](https://github.com/icysymmetra/tiktok-patches-for-morphe) | First build pending | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-6750A4?style=for-the-badge)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.zhiliaoapp.musically%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FPizzaSpark%2Fpatched-apps%22%2C%22author%22%3A%22PizzaSpark%22%2C%22name%22%3A%22TikTok%20%28Metra%20%28icysymmetra%29%29%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5ETikTok%20%5B0-9%5D%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Etiktok-%28arm64-v8a%7Carmeabi-v7a%7Cx86_64%7Cx86%29%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22TikTok%20%28Metra%20%28icysymmetra%29%29%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D) | |
+| **X**<br>[Piko NewX](https://github.com/crimera/piko) | First build pending | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-6750A4?style=for-the-badge)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.twitter.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FPizzaSpark%2Fpatched-apps%22%2C%22author%22%3A%22PizzaSpark%22%2C%22name%22%3A%22X%20%28Piko%20NewX%29%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5EX%20%5B0-9%5D%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Ex-%28arm64-v8a%7Carmeabi-v7a%7Cx86_64%7Cx86%29%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22X%20%28Piko%20NewX%29%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D) | |
+| **Instagram**<br>[Piko](https://github.com/crimera/piko) | First build pending | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-6750A4?style=for-the-badge)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.instagram.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FPizzaSpark%2Fpatched-apps%22%2C%22author%22%3A%22PizzaSpark%22%2C%22name%22%3A%22Instagram%20%28Piko%29%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5EInstagram%20%5B0-9%5D%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Einstagram-%28arm64-v8a%7Carmeabi-v7a%7Cx86_64%7Cx86%29%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22Instagram%20%28Piko%29%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D) | |
+
+**[Add all 5 apps to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://apps/%5B%7B%22id%22%3A%22app.morphe.android.youtube%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FPizzaSpark%2Fpatched-apps%22%2C%22author%22%3A%22PizzaSpark%22%2C%22name%22%3A%22YouTube%20%28Morphe%29%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5EYouTube%20%5B0-9%5D%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Eyoutube-%28arm64-v8a%7Carmeabi-v7a%7Cx86_64%7Cx86%29%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22YouTube%20%28Morphe%29%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D%2C%7B%22id%22%3A%22app.morphe.android.apps.youtube.music%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FPizzaSpark%2Fpatched-apps%22%2C%22author%22%3A%22PizzaSpark%22%2C%22name%22%3A%22YouTube%20Music%20%28Morphe%29%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5EYouTube%20Music%20%5B0-9%5D%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Eyoutube-music-%28arm64-v8a%7Carmeabi-v7a%7Cx86_64%7Cx86%29%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22YouTube%20Music%20%28Morphe%29%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D%2C%7B%22id%22%3A%22com.zhiliaoapp.musically%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FPizzaSpark%2Fpatched-apps%22%2C%22author%22%3A%22PizzaSpark%22%2C%22name%22%3A%22TikTok%20%28Metra%20%28icysymmetra%29%29%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5ETikTok%20%5B0-9%5D%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Etiktok-%28arm64-v8a%7Carmeabi-v7a%7Cx86_64%7Cx86%29%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22TikTok%20%28Metra%20%28icysymmetra%29%29%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D%2C%7B%22id%22%3A%22com.twitter.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FPizzaSpark%2Fpatched-apps%22%2C%22author%22%3A%22PizzaSpark%22%2C%22name%22%3A%22X%20%28Piko%20NewX%29%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5EX%20%5B0-9%5D%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Ex-%28arm64-v8a%7Carmeabi-v7a%7Cx86_64%7Cx86%29%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22X%20%28Piko%20NewX%29%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D%2C%7B%22id%22%3A%22com.instagram.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FPizzaSpark%2Fpatched-apps%22%2C%22author%22%3A%22PizzaSpark%22%2C%22name%22%3A%22Instagram%20%28Piko%29%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5EInstagram%20%5B0-9%5D%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Einstagram-%28arm64-v8a%7Carmeabi-v7a%7Cx86_64%7Cx86%29%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22Instagram%20%28Piko%29%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D%5D)**
+<!-- apps:end -->
+
+The Obtainium buttons need [Obtainium](https://github.com/ImranR98/Obtainium/releases/latest) installed. It picks the right file for your phone and tells you when there's an update.
+
+Downloading by hand? Choose **arm64-v8a** unless your phone is very old.
+
+## Before you install
+
+- **YouTube and YouTube Music:** install [Morphe MicroG 8.0 or newer](https://github.com/MorpheApp/MicroG-RE/releases/latest) first. They won't open without it. They install next to the official apps.
+- **TikTok, X and Instagram:** uninstall the official app first. Android won't replace it with a patched one.
+
+## Moving from FiorenMas's builds
+
+These apps use the same signing key and package names as [FiorenMas's builds](https://github.com/FiorenMas/Revanced-And-Revanced-Extended-Non-Root), so you can install over them and keep your data and logins.
+
+| You have | What to do |
+| --- | --- |
+| YouTube or YouTube Music **Morphe** | Install over it |
+| TikTok **icysymmetra** | Install over it |
+| X or Instagram **Piko** | Install over it |
+| Any of those, installed before late April 2026 | Uninstall it first: FiorenMas changed keys then |
+| Any other version (ReVanced, RVX, Reseam) | Uninstall it first, or keep both if Android allows it |
+
+In Obtainium, press the button above and accept the overwrite warning if you see one. Then remove the old FiorenMas entry if it's still listed.
+
+Check the version in the table first. If yours is newer, wait until this one catches up. Android usually refuses to go back a version, and where it allows it (X and Instagram), the app may misbehave with newer data.
+
+## Is it safe?
+
+- The original apps must carry their developer's official signature, or the build stops.
+- If a patch fails, nothing is published.
+- Every release lists its patches, the exact original app it came from and each file's SHA-256.
+- Every APK has a build record. Check one with `gh attestation verify FILE.apk -R PizzaSpark/patched-apps`.
+
+**Know this about the signing key:** it is FiorenMas's key, and it's public. That's what makes switching possible, but it also means anyone can sign an APK that Android accepts as an update to these apps. Only install updates from this repository or through the Obtainium buttons above.
+
+## Common problems
+
+<details>
+<summary>"App not installed" or a signature conflict</summary>
+
+The official app, or a build signed with another key, is still installed. Uninstall it and try again. Also check Secure Folder, work profiles and other users on the phone. On X and Instagram, uninstalling logs you out.
+
+</details>
+
+<details>
+<summary>YouTube won't sign in, or videos stop after a few seconds</summary>
+
+Install [Morphe MicroG 8.0 or newer](https://github.com/MorpheApp/MicroG-RE/releases/latest). Version 8.0 changed its package name, so older MicroG versions don't work with current builds. Then turn off battery optimisation for MicroG; [dontkillmyapp.com](https://dontkillmyapp.com/) shows how for your phone.
+
+</details>
+
+<details>
+<summary>A feature is missing or broken</summary>
+
+Each app uses the default patches chosen by the patch author. First look in the app's own patch settings. If a patch itself is broken, report it to its author:
+[Morphe](https://github.com/MorpheApp/morphe-patches/issues) for YouTube and YouTube Music,
+[Metra](https://github.com/icysymmetra/tiktok-patches-for-morphe/issues) for TikTok,
+[Piko](https://github.com/crimera/piko/issues) for X and Instagram.
+
+</details>
+
+<details>
+<summary>The app is older than the one on Google Play</summary>
+
+That's intended. Builds use the newest version the patch author marks as stable, not the newest one that exists.
+
+</details>
+
+<details>
+<summary>I want to go back to an earlier build</summary>
+
+The last three releases of each app stay on the [releases page](../../releases). X and Instagram can be downgraded directly. The others need an uninstall first.
+
+</details>
+
+Something else? [Open an issue](../../issues/new/choose).
+
+## Build your own
+
+Fork this repo, enable Actions, then run **Build apps**. [docs/maintaining.md](docs/maintaining.md) covers adding apps, choosing patches and using your own key.
+
+## Credits
+
+The patches are made by [Morphe](https://github.com/MorpheApp/morphe-patches), [Piko](https://github.com/crimera/piko) and [icysymmetra](https://github.com/icysymmetra/tiktok-patches-for-morphe). Please support them. [FiorenMas](https://github.com/FiorenMas/Revanced-And-Revanced-Extended-Non-Root) ran the original project this one follows.
+
+This is an unofficial project. It isn't affiliated with or endorsed by Google, TikTok, X, Instagram, Morphe or the patch authors. Builder code: [GPL-3.0](LICENSE). Patch notices: [NOTICE.md](NOTICE.md).

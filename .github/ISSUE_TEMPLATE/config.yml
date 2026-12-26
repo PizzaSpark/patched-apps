@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A YouTube or YouTube Music feature is broken
+    url: https://github.com/MorpheApp/morphe-patches/issues
+    about: Report it to the Morphe patch authors
+  - name: A TikTok feature is broken
+    url: https://github.com/icysymmetra/tiktok-patches-for-morphe/issues
+    about: Report it to icysymmetra
+  - name: An X or Instagram feature is broken
+    url: https://github.com/crimera/piko/issues
+    about: Report it to the Piko authors
