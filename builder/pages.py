@@ -139,35 +139,42 @@ def card(config, key, app, now):
     files, status = "", "First build is on its way"
     if now:
         order = sorted(now["files"].items(), key=lambda f: list(ABI_NAMES).index(f[0]) if f[0] in ABI_NAMES else 99)
-        files = "".join(f'<a class="file" href="{e(url)}"><b>Download APK</b>'
-                        f'<span>{e(ABI_NAMES.get(abi, abi))}, {round(size / 10**6)} MB</span></a>'
+        files = "".join(f'<a class="button quiet" href="{e(url)}">Download APK'
+                        f'<span>{e(ABI_NAMES.get(abi, abi))}, {round(size / 10**6)}\u00a0MB</span></a>'
                         for abi, (url, size) in order)
         status = (f'<a href="{e(now["page"])}">{e(now["version"])}</a>, '
                   f'<time datetime="{e(now["date"])}">{date.fromisoformat(now["date"]):%d %b %Y}</time>')
     # Same package name as the official app, so Android refuses to replace one with the other.
     clash = app["installed_package"] == app["package"]
-    note = ("Needs MicroG." if app.get("needs_microg")
-            else f"Uninstall the official {app['name']} app first." if clash else "")
-    return f"""<li id="{e(key)}" style="{paint(app)}">
-<div class="card glass">
-<div class="tile">{icon(key)}</div>
-<div class="about"><h3>{e(app['name'])}</h3>
+    note = ("Needs MicroG. " if app.get("needs_microg")
+            else f"Uninstall the official {app['name']} app first. " if clash else "")
+    return f"""<li id="{e(key)}" class="glass" style="{paint(app)}">
+<div class="top"><span class="tile">{icon(key)}</span><div><h3>{e(app['name'])}</h3><p class="meta">{status}</p></div></div>
 <p>{e(app.get('about', ''))}</p>
-<p class="meta">{status}. Patches by <a href="https://github.com/{e(app['patches'])}">{e(app['patches_name'])}</a>.</p></div>
-<div class="get"><a class="add" href="{e(deep_link('app', obtainium_app(config, app)))}">Add to Obtainium<span class="sr">: {e(app['name'])}</span></a>
-{files}<p class="note">{e(note)}</p></div>
-</div></li>"""
+<p class="note">{e(note)}Patches by <a href="https://github.com/{e(app['patches'])}">{e(app['patches_name'])}</a>.</p>
+<div class="get"><a class="button" href="{e(deep_link('app', obtainium_app(config, app)))}">Add to Obtainium<span class="sr">: {e(app['name'])}</span></a>
+<div class="files">{files}</div></div></li>"""
+
+
+def news(config, current):
+    """The newest build, shown as a notification on the drawn phone."""
+    if not current:
+        return ""
+    key = max(current, key=lambda k: current[k]["date"])
+    app = config["apps"][key]
+    return (f'<div class="news pane" style="{paint(app)}"><span class="tile">{icon(key)}</span>'
+            f'<p><b>{html.escape(app["name"])} updated</b>{html.escape(current[key]["version"])}</p></div>')
 
 
 def site(config, current):
     e = html.escape
     apps = config["apps"]
     dock = "".join(f'<a href="#{e(key)}" style="{paint(app)}"><span class="tile">{icon(key)}</span>'
-                   f'<span class="label">{e(app["name"])}</span></a>' for key, app in apps.items())
+                   f'<span>{e(app["name"])}</span></a>' for key, app in apps.items())
     page = (ROOT / "docs" / "site-template.html").read_text(encoding="utf-8")
     for name, value in {
         "cards": "\n".join(card(config, key, app, current.get(key)) for key, app in apps.items()),
-        "dock": dock, "microg": e(deep_link("app", microg_app())),
+        "dock": dock, "news": news(config, current), "key": icon("microg"), "microg": e(deep_link("app", microg_app())),
         "all": e(deep_link("apps", everything(config))), "repo": e(config["repo"]),
     }.items():
         page = page.replace("{{" + name + "}}", value)

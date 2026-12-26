@@ -57,7 +57,7 @@ Everything is in `apps.json`:
 | `file_types` | Original file types to accept, preferred first. |
 | `min_version` | Never build anything older than this. |
 | `signers` | SHA-256 of the official developer certificates. |
-| `about` / `colors` | Description and colours on the download page: two for the glow, and an optional third for the icon. |
+| `about` / `colors` | Description and colours on the download page: the first tints the card and icon, and an optional third replaces it on the icon. |
 | `enable` / `disable` | Patch names to add to, or remove from, the author's defaults. |
 
 For a new app, also add its key to the `app` list in `.github/workflows/build.yml` and its icon as `docs/site/icons/KEY.svg`. Get the certificate from a copy you trust, and compare it with a second source.

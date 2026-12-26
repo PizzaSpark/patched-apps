@@ -10,4 +10,4 @@ This project is not Morphe, Piko or Metra, and is not endorsed by them. Their na
 
 The signing key and the idea come from [FiorenMas/Revanced-And-Revanced-Extended-Non-Root](https://github.com/FiorenMas/Revanced-And-Revanced-Extended-Non-Root) (GPL-3.0).
 
-The download page uses the [Bricolage Grotesque](docs/site/fonts/bricolage-grotesque-OFL.txt) and [Figtree](docs/site/fonts/figtree-OFL.txt) fonts (SIL Open Font License 1.1) and app icons from [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0). The app names and logos belong to their owners.
+The download page uses the [Figtree](docs/site/fonts/figtree-OFL.txt) font (SIL Open Font License 1.1) and app icons from [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0). The app names and logos belong to their owners.
