@@ -83,7 +83,7 @@ def latest(config, releases):
     return result
 
 
-def button(link, name, label="Add_to", width=260):
+def button(link, name, label="Add_to", width=198):
     """A linked badge. The set width keeps it big enough to tap on a phone."""
     return (f'<a href="{html.escape(link)}"><img src="https://img.shields.io/badge/{label}-Obtainium-6750A4?style=for-the-badge" '
             f'alt="Add {html.escape(name)} to Obtainium" width="{width}"></a>')
@@ -92,7 +92,7 @@ def button(link, name, label="Add_to", width=260):
 def readme_apps(config, current):
     """One section per app, not a table: GitHub shrinks buttons in table columns on phones."""
     apps = config["apps"]
-    parts = [button(deep_link("apps", everything(config)), "everything", "Add_everything_to", 320)]
+    parts = [button(deep_link("apps", everything(config)), "everything", "Add_everything_to", 292)]
     needs = [a["name"] for a in apps.values() if a.get("needs_microg")]
     if needs:
         parts += ["### MicroG RE",
