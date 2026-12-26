@@ -1,1 +1,7 @@
-[]
+[
+  {"date": "2026-12-26", "app": "youtube", "tag": "youtube-v21.35.448-p2.8.0", "version": "21.35.448", "stock_code": 1561295329, "patches_tag": "v2.8.0", "patcher": "morphe-desktop-2.8.0-all.jar", "patches": 144},
+  {"date": "2026-12-26", "app": "youtube-music", "tag": "youtube-music-v9.35.54-p2.8.0", "version": "9.35.54", "stock_code": 93554240, "patches_tag": "v2.8.0", "patcher": "morphe-desktop-2.8.0-all.jar", "patches": 73},
+  {"date": "2026-12-26", "app": "x", "tag": "x-v12.53.0-prod.01-p3.13.0", "version": "12.53.0-prod.01", "stock_code": 312530001, "patches_tag": "v3.13.0", "patcher": "morphe-desktop-2.8.0-all.jar", "patches": 51},
+  {"date": "2026-12-26", "app": "tiktok", "tag": "tiktok-v48.1.3-p0.11.0", "version": "48.1.3", "stock_code": 2024801030, "patches_tag": "v0.11.0", "patcher": "morphe-desktop-2.8.0-all.jar", "patches": 145},
+  {"date": "2026-12-26", "app": "instagram", "tag": "instagram-v452.1.0.53.64-p3.11.1", "version": "452.1.0.53.64", "stock_code": 385811006, "patches_tag": "v3.11.1", "patcher": "morphe-desktop-2.8.0-all.jar", "patches": 65}
+]
