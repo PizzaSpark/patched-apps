@@ -195,6 +195,12 @@ class Obtainium(unittest.TestCase):
         self.assertNotRegex(link, r"[\s()\"|]")
         self.assertEqual(json.loads(unquote(link.split("obtainium://app/")[1])), app)
 
+    def test_readme_lists_microg_before_the_apps(self):
+        app = {"key": "a", "name": "App", "patches_name": "P", "patches": "o/p", "installed_package": "x.y", "needs_microg": True}
+        text = pages.readme_apps({"repo": "o/r", "apps": {"a": app}}, {})
+        self.assertLess(text.index("### MicroG RE"), text.index("### App"))
+        self.assertNotIn("| --- |", text)
+
     def test_microg_filter_picks_one_file_per_processor(self):
         settings = json.loads(pages.microg_app()["additionalSettings"])
         names = ["microg-8.0.0-icon-arm64-v8a.apk", "microg-8.0.0-icon-armeabi-v7a.apk", "microg-8.0.0-noicon-arm64-v8a.apk",

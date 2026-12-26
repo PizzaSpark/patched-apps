@@ -129,7 +129,7 @@ def main():
     p = commands.add_parser("stock-add", help="check an APK you already have and save it for builds")
     p.add_argument("file")
     commands.add_parser("stock-tidy", help="check and rename files dropped into the stock release by hand")
-    p = commands.add_parser("pages", help="update the README table, Obtainium file and download page")
+    p = commands.add_parser("pages", help="update the README app list, Obtainium file and download page")
     p.add_argument("--offline", action="store_true")
     args = parser.parse_args()
 

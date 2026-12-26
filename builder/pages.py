@@ -1,4 +1,4 @@
-"""Generates everything users click: README table, Obtainium imports and the download page."""
+"""Generates everything users click: README app list, Obtainium imports and the download page."""
 import html
 import json
 import re
@@ -11,8 +11,6 @@ from .releases import all_releases, by_app, update_history
 
 START, END = "<!-- apps:start -->", "<!-- apps:end -->"
 REDIRECT = "https://apps.obtainium.imranr.dev/redirect?r="
-
-BADGE = "https://img.shields.io/badge/Add_to-Obtainium-6750A4?style=for-the-badge"
 
 
 def obtainium_app(config, app):
@@ -85,24 +83,34 @@ def latest(config, releases):
     return result
 
 
-def readme_table(config, current):
-    lines = ["| App | Version | Get updates | Download |", "| --- | --- | --- | --- |"]
-    for key, app in config["apps"].items():
+def button(link, name, label="Add_to", width=260):
+    """A linked badge. The set width keeps it big enough to tap on a phone."""
+    return (f'<a href="{html.escape(link)}"><img src="https://img.shields.io/badge/{label}-Obtainium-6750A4?style=for-the-badge" '
+            f'alt="Add {html.escape(name)} to Obtainium" width="{width}"></a>')
+
+
+def readme_apps(config, current):
+    """One section per app, not a table: GitHub shrinks buttons in table columns on phones."""
+    apps = config["apps"]
+    parts = [button(deep_link("apps", everything(config)), "everything", "Add_everything_to", 320)]
+    needs = [a["name"] for a in apps.values() if a.get("needs_microg")]
+    if needs:
+        parts += ["### MicroG RE",
+                  f"**Install this first for {' and '.join(needs)}.** They won't open without it. The other apps don't need it.",
+                  button(deep_link("app", microg_app()), "MicroG RE"),
+                  "By [Morphe](https://github.com/MorpheApp/MicroG-RE) · "
+                  "[Download APK](https://github.com/MorpheApp/MicroG-RE/releases/latest)"]
+    for key, app in apps.items():
         now = current.get(key)
-        button = (f"[![Add to Obtainium]({BADGE})]"
-                  f"({deep_link('app', obtainium_app(config, app))})")
-        name = f"**{app['name']}**<br>[{app['patches_name']}](https://github.com/{app['patches']})"
+        source = f"[{app['patches_name']}](https://github.com/{app['patches']})"
+        parts += [f"### {app['name']}", button(deep_link("app", obtainium_app(config, app)), app["name"])]
         if now:
             files = " · ".join(f"[{abi}]({url})" for abi, (url, _) in sorted(now["files"].items()))
-            lines.append(f"| {name} | [{now['version']}]({now['page']})<br>patches {now['patches']}<br>"
-                         f"{now['date']} | {button} | {files} |")
+            parts.append(f"Version [{now['version']}]({now['page']}) · {now['date']}<br>"
+                         f"Patches: {source} {now['patches']}<br>Download APK: {files}")
         else:
-            lines.append(f"| {name} | First build pending | {button} | |")
-    lines += [f"| **MicroG RE**<br>needed by YouTube and YouTube Music | By [Morphe](https://github.com/MorpheApp/MicroG-RE) | "
-              f"[![Add to Obtainium]({BADGE})]({deep_link('app', microg_app())}) | "
-              "[releases](https://github.com/MorpheApp/MicroG-RE/releases/latest) |",
-              "", f"**[Add everything to Obtainium]({deep_link('apps', everything(config))})**"]
-    return "\n".join(lines)
+            parts.append(f"First build pending<br>Patches: {source}")
+    return "\n\n".join(parts)
 
 
 ABI_NAMES = {"arm64-v8a": "Most phones", "armeabi-v7a": "Older 32-bit phones", "x86_64": "Emulators", "x86": "Old emulators"}
@@ -170,7 +178,7 @@ def write(config, offline=False):
     text = readme.read_text(encoding="utf-8")
     before, rest = text.split(START, 1)
     after = rest.split(END, 1)[1]
-    readme.write_text(f"{before}{START}\n{readme_table(config, current)}\n{END}{after}", encoding="utf-8", newline="\n")
+    readme.write_text(f"{before}{START}\n{readme_apps(config, current)}\n{END}{after}", encoding="utf-8", newline="\n")
     export = {"apps": everything(config)}
     (ROOT / "obtainium" / "all-apps.json").write_text(json.dumps(export, indent=2) + "\n", encoding="utf-8", newline="\n")
     folder = ROOT / "site"

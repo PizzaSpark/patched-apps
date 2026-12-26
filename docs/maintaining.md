@@ -6,7 +6,7 @@
 2. For each app that's behind, it takes the newest version the patches support as stable.
 3. It looks for that original app in the saved copies, then on APKPure, then in [j-hc's collection](https://archive.org/details/jhc-apks) on the Internet Archive. The file must carry the official developer signature listed in `apps.json`. If nobody has the version, it tries older supported versions, then older patch releases, but never goes below what's already published.
 4. It patches, checks the result (key, package name, version, processor type), and publishes a release.
-5. It updates the README table, the Obtainium file and the download page.
+5. It updates the README app list, the Obtainium file and the download page.
 
 If something can't be built, one issue named "Build problem: APP" opens. It closes itself once the app builds again.
 
