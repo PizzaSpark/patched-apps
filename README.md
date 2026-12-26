@@ -70,6 +70,54 @@ Install it, then tap **Add to Obtainium** on the apps you want, or add them all 
 - **YouTube and YouTube Music:** install [Morphe MicroG](#morphe-microg) 8.0 or newer first. They won't open without it. They install next to the official apps.
 - **TikTok, X and Instagram:** uninstall the official app first. Android won't replace it with a patched one.
 
+## Android's new rule in 2027
+
+Starting in January 2027, Google is gradually making Android block apps from developers who haven't registered with it. That includes these apps. You can still install and update them after a one-time setup. It takes a day, so it's worth doing early.
+
+1. Open **Settings > About phone** and tap **Build number** seven times. This turns on Developer options.
+2. Open **Developer options** (usually under **Settings > System**), then **Apps from unverified developers**.
+3. Turn on **Allow apps from unverified developers**.
+4. When it asks if someone is telling you to do this, tap **No one asked me**, but only if that's true. If someone on a call or chat is pushing you to do it, stop. That's a common scam.
+5. Restart your phone, then wait 24 hours.
+6. Go back to the same setting and choose **Allow indefinitely**. With the 7-day option, updates stop working when it runs out.
+7. When you install an app, tap **Install anyway** on the warning.
+
+Names can differ a little between phones. If the setting isn't there, install **Android Developer Verifier** from the Play Store and look again. It's still rolling out.
+
+This allows every unregistered app, not just these, so only install from places you trust. Google explains the rule in its [FAQ](https://developer.android.com/developer-verification/guides/faq).
+
+## Bank apps like GCash
+
+GCash and some bank apps close if Developer options is on.
+
+**The easy fix:** turn Developer options off again. The setting above [stays on without it](https://developer.android.com/developer-verification/guides/faq), so your apps keep installing and updating. Most people can stop here.
+
+<details>
+<summary><b>Need to keep Developer options on? Use Geto</b></summary>
+
+[Geto](https://github.com/T31n/Geto) is a free, open-source app. It turns Developer options off just before your bank app opens, and turns it back on when you tap **Revert**. We recommend it because you don't have to dig through Settings each time, and your other developer settings aren't reset.
+
+**Set it up once** (you need a computer for step 2):
+
+1. Install Geto from [F-Droid](https://f-droid.org/en/packages/com.android.geto/).
+2. Turn on **USB debugging** in Developer options, connect your phone to a computer with [ADB](https://developer.android.com/tools/releases/platform-tools), and run:
+   ```
+   adb shell pm grant com.android.geto android.permission.WRITE_SECURE_SETTINGS
+   ```
+   On Xiaomi phones, also turn on **USB debugging (Security settings)** first.
+3. Open Geto, allow notifications, and tap your bank app.
+4. Tap the gears icon at the bottom, then add **Hide Developer Options** and **Hide USB Debugging**. Make sure both are ticked.
+5. Tap the phone icon at the bottom to add a shortcut to your home screen.
+
+**Every time you use the bank app:**
+
+1. Open it from the Geto shortcut, not its normal icon.
+2. When you're done, pull down your notifications and tap **Revert** on Geto's.
+
+USB debugging and tools like Shizuku stop while it's off. A bank app can still refuse to open for other reasons, such as a rooted phone.
+
+</details>
+
 ## Moving from FiorenMas's builds
 
 These apps use the same signing key and package names as [FiorenMas's builds](https://github.com/FiorenMas/Revanced-And-Revanced-Extended-Non-Root), so you can install over them and keep your data and logins.
