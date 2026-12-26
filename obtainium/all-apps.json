@@ -4,9 +4,9 @@
       "id": "app.morphe.android.gms",
       "url": "https://github.com/MorpheApp/MicroG-RE",
       "author": "MorpheApp",
-      "name": "MicroG RE",
+      "name": "Morphe MicroG",
       "preferredApkIndex": 0,
-      "additionalSettings": "{\"includePrereleases\":false,\"apkFilterRegEx\":\"^microg-[0-9.]+-icon-(arm64-v8a|armeabi-v7a)\\\\.apk$\",\"autoApkFilterByArch\":true,\"versionDetection\":true,\"appName\":\"MicroG RE\"}",
+      "additionalSettings": "{\"includePrereleases\":false,\"apkFilterRegEx\":\"^microg-[0-9.]+-icon-(arm64-v8a|armeabi-v7a)\\\\.apk$\",\"autoApkFilterByArch\":true,\"versionDetection\":true,\"appName\":\"Morphe MicroG\"}",
       "overrideSource": "GitHub"
     },
     {

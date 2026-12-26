@@ -43,7 +43,7 @@ def microg_app():
         "apkFilterRegEx": r"^microg-[0-9.]+-icon-(arm64-v8a|armeabi-v7a)\.apk$",
         "autoApkFilterByArch": True,
         "versionDetection": True,
-        "appName": "MicroG RE",
+        "appName": "Morphe MicroG",
     }
     return {
         "id": "app.morphe.android.gms",
@@ -99,9 +99,10 @@ def readme_apps(config, current):
     parts = [button(deep_link("apps", everything(config)), "everything", "Add_everything_to", 320)]
     needs = [a["name"] for a in apps.values() if a.get("needs_microg")]
     if needs:
-        parts += ["### MicroG RE",
-                  f"**Install this first for {' and '.join(needs)}.** They won't open without it. The other apps don't need it.",
-                  button(deep_link("app", microg_app()), "MicroG RE"),
+        parts += ["### Morphe MicroG",
+                  f"**Install this first for {' and '.join(needs)}.** They won't open without it. "
+                  "Older MicroG apps, such as ReVanced's or Vanced's, won't work, even if you already have one. The other apps don't need it.",
+                  button(deep_link("app", microg_app()), "Morphe MicroG"),
                   "By [Morphe](https://github.com/MorpheApp/MicroG-RE) · "
                   "[Download APK](https://github.com/MorpheApp/MicroG-RE/releases/latest)"]
     for key, app in apps.items():
@@ -146,7 +147,7 @@ def card(config, key, app, now):
                   f'<time datetime="{e(now["date"])}">{date.fromisoformat(now["date"]):%d %b %Y}</time>')
     # Same package name as the official app, so Android refuses to replace one with the other.
     clash = app["installed_package"] == app["package"]
-    note = ("Needs MicroG. " if app.get("needs_microg")
+    note = ("Needs Morphe MicroG, not an older MicroG. " if app.get("needs_microg")
             else f"Uninstall the official {app['name']} app first. " if clash else "")
     return f"""<li id="{e(key)}" class="glass" style="{paint(app)}">
 <div class="top"><span class="tile">{icon(key)}</span><div><h3>{e(app['name'])}</h3><p class="meta">{status}</p></div></div>
