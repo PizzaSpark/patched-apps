@@ -47,7 +47,7 @@ p { margin-top: 6px; font-size: 16.5px; line-height: 1.35; color: #d5d9ea; max-w
 <div class="card">
 <svg class="wave" viewBox="0 0 1440 860" preserveAspectRatio="none">
 %(waves)s</svg>
-%(icon)s<div class="text"><b>%(name)s</b><p>%(about)s</p></div><div class="add">Add to Obtainium</div></div>"""
+%(icon)s<div class="text"><b>%(name)s</b><p>%(about)s</p></div><div class="add">%(button)s</div></div>"""
 
 VISIT = """<!doctype html><meta charset="utf-8"><style>
 @font-face { font-family: Figtree; src: url(%(font)s); font-weight: 300 900; }
@@ -74,6 +74,7 @@ def tile(key):
 
 def cards():
     apps = json.loads((HERE.parents[1] / "apps.json").read_text(encoding="utf-8"))["apps"]
+    yield "obtainium", "First, get Obtainium", "The free app that installs these and keeps them updated.", ["#33246f", "#6750a4", "#a78bea"], "#6750a4"
     yield "everything", "Get everything", "All the apps below in one tap, MicroG included.", ["#2f6bff", "#ff2e74", "#ffa63a"], "#000"
     yield "microg", "Morphe MicroG", "Install this first for YouTube and YouTube Music.", ["#12604f", "#1f8a70", "#46c79f"], "#1f8a70"
     for key, app in apps.items():
@@ -99,7 +100,7 @@ def main():
         jobs += [(visit, "visit-wide", (860, 92)), (visit, "visit-phone", (640, 150))]
         for key, name, about, colors, color in cards():
             page = Path(folder) / f"{key}.html"
-            page.write_text(CARD % {"font": (SITE / "fonts" / "figtree.woff2").as_uri(), "name": html.escape(name), "about": html.escape(about),
+            page.write_text(CARD % {"font": (SITE / "fonts" / "figtree.woff2").as_uri(), "name": html.escape(name), "button": "Download" if key == "obtainium" else "Add to Obtainium", "about": html.escape(about),
                                     "waves": waves(colors), "tile": color, "icon": tile(key)}, encoding="utf-8")
             jobs += [(page, f"{key}-{size}", SIZES[size]) for size in SIZES]
         with ThreadPoolExecutor(3) as pool:

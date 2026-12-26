@@ -6,11 +6,14 @@ import shutil
 from datetime import date
 from urllib.parse import quote
 
-from .common import ROOT, log
+from .common import ROOT, gh_json, log
 from .releases import all_releases, by_app, update_history
 
 START, END = "<!-- apps:start -->", "<!-- apps:end -->"
 REDIRECT = "https://apps.obtainium.imranr.dev/redirect?r="
+# Straight to files that work on every phone: a release page with dozens of files is confusing. This one is always the newest.
+OBTAINIUM = "https://github.com/ImranR98/Obtainium/releases/latest/download/app-release.apk"
+MICROG_PAGE = "https://github.com/MorpheApp/MicroG-RE/releases/latest"
 
 
 def obtainium_app(config, app):
@@ -56,6 +59,17 @@ def microg_app():
     }
 
 
+def microg_download():
+    """MicroG's file for every phone. Its name has the version in it, so there's no permanent link."""
+    try:
+        for asset in gh_json("repos/MorpheApp/MicroG-RE/releases/latest")["assets"]:
+            if re.fullmatch(r"microg-[0-9.]+\.apk", asset["name"]):
+                return asset["browser_download_url"]
+    except Exception as error:  # the release page still works
+        log(f"Could not look up MicroG's download: {error}")
+    return MICROG_PAGE
+
+
 def everything(config):
     """All our apps, with MicroG first when one of them needs it."""
     apps = list(config["apps"].values())
@@ -83,12 +97,12 @@ def latest(config, releases):
     return result
 
 
-def button(config, key, link, name):
+def button(config, key, link, label):
     """The app's card as one big button, or a plain badge if docs/banner/render.py hasn't drawn it yet.
 
     READMEs can't use CSS, but GitHub keeps <source> with its media rule, so phones get their own image.
     """
-    label = f"Add {html.escape(name)} to Obtainium"
+    label = html.escape(label)
     if (ROOT / "docs" / "banner" / f"{key}-wide.png").exists():
         base = f"https://raw.githubusercontent.com/{config['repo']}/main/docs/banner/{key}"
         image = (f'<picture><source media="(max-width: 767px)" srcset="{base}-phone.png">'
@@ -98,24 +112,25 @@ def button(config, key, link, name):
     return f'<a href="{html.escape(link)}">{image}</a>'
 
 
-def readme_apps(config, current):
+def readme_apps(config, current, microg=MICROG_PAGE):
     """One card per app, not a table: GitHub shrinks buttons in table columns on phones."""
     apps = config["apps"]
-    parts = [button(config, "everything", deep_link("apps", everything(config)), "everything")]
+    parts = [button(config, "obtainium", OBTAINIUM, "Download Obtainium"),
+             button(config, "everything", deep_link("apps", everything(config)), "Add everything to Obtainium")]
     needs = [a["name"] for a in apps.values() if a.get("needs_microg")]
     if needs:
         parts += ['<a name="morphe-microg"></a>',
-                  button(config, "microg", deep_link("app", microg_app()), "Morphe MicroG"),
+                  button(config, "microg", deep_link("app", microg_app()), "Add Morphe MicroG to Obtainium"),
                   f"**{' and '.join(needs)} won't open without it.** Older MicroG apps, such as ReVanced's or Vanced's, "
                   "won't work, even if you already have one. The other apps don't need it.<br>"
                   "By [Morphe](https://github.com/MorpheApp/MicroG-RE) · "
-                  "[Download APK](https://github.com/MorpheApp/MicroG-RE/releases/latest)"]
+                  f"[Download APK]({microg})"]
     for key, app in apps.items():
         now = current.get(key)
         source = f"[{app['patches_name']}](https://github.com/{app['patches']})"
-        parts.append(button(config, key, deep_link("app", obtainium_app(config, app)), app["name"]))
+        parts.append(button(config, key, deep_link("app", obtainium_app(config, app)), f"Add {app['name']} to Obtainium"))
         if now:
-            files = " · ".join(f"[{abi}]({url})" for abi, (url, _) in sorted(now["files"].items()))
+            files = " · ".join(f"[{ABI_NAMES.get(abi, abi).lower()}]({url})" for abi, (url, _) in sorted(now["files"].items()))
             parts.append(f"**{app['name']}** [{now['version']}]({now['page']}) · {now['date']} · {source} patches {now['patches']}<br>"
                          f"Download APK: {files}")
         else:
@@ -172,7 +187,7 @@ def news(config, current):
             f'<p><b>{html.escape(app["name"])} updated</b>{html.escape(current[key]["version"])}</p></div>')
 
 
-def site(config, current):
+def site(config, current, microg=MICROG_PAGE):
     e = html.escape
     apps = config["apps"]
     dock = "".join(f'<a href="#{e(key)}" style="{paint(app)}"><span class="tile">{icon(key)}</span>'
@@ -180,7 +195,8 @@ def site(config, current):
     page = (ROOT / "docs" / "site-template.html").read_text(encoding="utf-8")
     for name, value in {
         "cards": "\n".join(card(config, key, app, current.get(key)) for key, app in apps.items()),
-        "dock": dock, "news": news(config, current), "key": icon("microg"), "microg": e(deep_link("app", microg_app())),
+        "dock": dock, "news": news(config, current), "key": icon("microg"), "arrow": icon("obtainium"),
+        "obtainium": OBTAINIUM, "microg_apk": e(microg), "microg": e(deep_link("app", microg_app())),
         "all": e(deep_link("apps", everything(config))), "repo": e(config["repo"]),
     }.items():
         page = page.replace("{{" + name + "}}", value)
@@ -191,14 +207,15 @@ def write(config, offline=False):
     releases = [] if offline else all_releases(config["repo"])
     current = latest(config, releases)
     update_history(config, releases)
+    microg = MICROG_PAGE if offline else microg_download()
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
     before, rest = text.split(START, 1)
     after = rest.split(END, 1)[1]
-    readme.write_text(f"{before}{START}\n{readme_apps(config, current)}\n{END}{after}", encoding="utf-8", newline="\n")
+    readme.write_text(f"{before}{START}\n{readme_apps(config, current, microg)}\n{END}{after}", encoding="utf-8", newline="\n")
     export = {"apps": everything(config)}
     (ROOT / "obtainium" / "all-apps.json").write_text(json.dumps(export, indent=2) + "\n", encoding="utf-8", newline="\n")
     folder = ROOT / "site"
     shutil.copytree(ROOT / "docs" / "site", folder, dirs_exist_ok=True)
-    (folder / "index.html").write_text(site(config, current), encoding="utf-8", newline="\n")
+    (folder / "index.html").write_text(site(config, current, microg), encoding="utf-8", newline="\n")
     log(f"Updated the README, Obtainium file and download page ({len(current)} apps published)")

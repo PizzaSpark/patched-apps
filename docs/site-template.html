@@ -91,13 +91,13 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--text); outline
 .apps { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(6, 1fr); }
 .apps > li { grid-column: span 2; scroll-margin-top: 1.5rem; border-radius: 1.75rem; padding: 1.5rem; display: flex; flex-direction: column; gap: 1.1rem;
   background: linear-gradient(150deg, color-mix(in srgb, var(--a) var(--tint), transparent), transparent 65%), var(--glass); }
-.apps > li:nth-child(2), .apps > li:nth-child(3) { grid-column: span 3; }
-.apps > .microg { grid-column: 1 / -1; flex-direction: row; align-items: center; }
-.microg div { flex: 1; }
+.apps > li:nth-child(3), .apps > li:nth-child(4) { grid-column: span 3; }
+.apps > .strip { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+.strip div { flex: 1; }
 .top { display: flex; align-items: center; gap: 1rem; }
 .meta, .note { color: var(--soft); font-size: .95rem; }
 .top .meta { margin-top: .3rem; }
-.microg .meta { margin-top: .3rem; font-size: 1rem; }
+.strip .meta { margin-top: .3rem; font-size: 1rem; }
 .get { display: grid; gap: .6rem; margin-top: auto; }
 .files { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .6rem; }
 .files .button { flex-direction: column; padding-inline: .6rem; }
@@ -113,7 +113,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content:
 
 @media (max-width: 960px) {
   .apps > li:nth-child(n) { grid-column: span 3; }
-  .apps > li:nth-child(1), .apps > li:last-child { grid-column: 1 / -1; }
+  .apps > .strip:nth-child(n), .apps > li:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 760px) {
   .hero .wrap { grid-template-columns: 1fr; gap: 0; }
@@ -123,9 +123,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content:
   .phone { margin-top: 3rem; height: 35rem; }
   .pick { padding-block: 4rem; }
   .apps > li:nth-child(n) { grid-column: 1 / -1; padding: 1.25rem; }
-  .apps > .microg { flex-wrap: wrap; }
-  .microg .row, .hero .button, .head .button { width: 100%; }
-  .microg .button { flex: 1 0 auto; padding-inline: 1rem; }
+  .apps > .strip { flex-wrap: wrap; }
+  .strip .row, .hero .button, .head .button { width: 100%; }
+  .strip .button { flex: 1 0 auto; padding-inline: 1rem; }
   .help { grid-template-columns: 1fr; padding-block: 3.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button, .dock .tile { transition: none; } .button:hover, .dock a:hover .tile { transform: none; } }
@@ -152,7 +152,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content:
 <div class="intro">
 <h1>Your apps, but better.</h1>
 <p class="lead">Patched Android apps, rebuilt when their patches update. Add them to Obtainium and it tells you when there's a new version.</p>
-<div class="row"><a class="button" href="{{all}}">Add everything to Obtainium</a><a class="button quiet" href="https://github.com/ImranR98/Obtainium/releases/latest">Get Obtainium</a></div>
+<div class="row"><a class="button" href="{{all}}">Add everything to Obtainium</a><a class="button quiet" href="{{obtainium}}">Download Obtainium</a></div>
 </div>
 <div class="phone"><div class="screen">
 <p class="time" aria-hidden="true">9:41</p>
@@ -166,11 +166,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content:
 <section class="pick">
 <svg class="wave" viewBox="0 0 1440 860" preserveAspectRatio="none" aria-hidden="true"><use href="#waves"/></svg>
 <div class="wrap">
-<div class="head"><div><h2>Pick your apps</h2><p>Install <a href="https://github.com/ImranR98/Obtainium/releases/latest">Obtainium</a> first, then tap Add on your phone. Or download the APK and install it yourself.</p></div></div>
+<div class="head"><div><h2>Pick your apps</h2><p>Open this page on your phone, install Obtainium, then tap Add on the apps you want. Prefer to do it yourself? Use the Download APK buttons.</p></div></div>
 <ul class="apps">
-<li id="microg" class="glass microg" style="--a:#1f8a70"><span class="tile">{{key}}</span>
+<li id="obtainium" class="glass strip" style="--a:#6750a4"><span class="tile">{{arrow}}</span>
+<div><h3>First, get Obtainium</h3><p class="meta">The free app that installs these and tells you when there's an update.</p></div>
+<span class="row"><a class="button" href="{{obtainium}}">Download<span class="sr"> Obtainium</span></a></span></li>
+<li id="microg" class="glass strip" style="--a:#1f8a70"><span class="tile">{{key}}</span>
 <div><h3>Morphe MicroG</h3><p class="meta">Install this first for YouTube and YouTube Music. They won't open without it, and older MicroG apps (ReVanced, Vanced) don't work.</p></div>
-<span class="row"><a class="button" href="{{microg}}">Add to Obtainium<span class="sr">: Morphe MicroG</span></a><a class="button quiet" href="https://github.com/MorpheApp/MicroG-RE/releases/latest">Download</a></span></li>
+<span class="row"><a class="button" href="{{microg}}">Add to Obtainium<span class="sr">: Morphe MicroG</span></a><a class="button quiet" href="{{microg_apk}}">Download</a></span></li>
 {{cards}}
 </ul>
 </div>
@@ -180,6 +183,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content:
 <h2>If something's in the way</h2>
 <div>
 <details><summary>"App not installed"</summary><p>The official TikTok, X or Instagram app is probably still there, and Android won't put a patched app over it. Uninstall the official one, then try again. Your account is safe, but unsent drafts are lost.</p></details>
+<details><summary>My phone blocks the install</summary><p>Android asks once before it lets your browser or Obtainium install apps. Tap Settings in that message, turn on the switch, then go back and try again.</p></details>
 <details><summary>I use FiorenMas's builds</summary><p>These use the same signing key as FiorenMas's builds since late April 2026, so you can install over them and keep your data. Older builds used another key and need uninstalling once.</p></details>
 <details><summary>Which file do I download?</summary><p>"Most phones" is right for nearly every phone from the last several years. Obtainium picks the right one for you.</p></details>
 <details><summary>An app stopped working</summary><p>Older versions stay on the <a href="https://github.com/{{repo}}/releases">releases page</a>. You can also <a href="https://github.com/{{repo}}/issues">report it</a>.</p></details>

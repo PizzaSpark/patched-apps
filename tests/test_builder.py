@@ -201,6 +201,14 @@ class Obtainium(unittest.TestCase):
         self.assertLess(text.index("Add Morphe MicroG to"), text.index("Add App to"))
         self.assertNotIn("| --- |", text)
 
+    def test_microg_download_works_on_every_phone(self):
+        names = ["microg-8.0.0-icon-arm64-v8a.apk", "microg-8.0.0-noicon.apk", "microg-8.0.0.apk"]
+        release = {"assets": [{"name": n, "browser_download_url": f"https://example.com/{n}"} for n in names]}
+        with mock.patch.object(pages, "gh_json", return_value=release):
+            self.assertEqual(pages.microg_download(), "https://example.com/microg-8.0.0.apk")
+        with mock.patch.object(pages, "gh_json", side_effect=BuildError("down")):
+            self.assertEqual(pages.microg_download(), pages.MICROG_PAGE)
+
     def test_microg_filter_picks_one_file_per_processor(self):
         settings = json.loads(pages.microg_app()["additionalSettings"])
         names = ["microg-8.0.0-icon-arm64-v8a.apk", "microg-8.0.0-icon-armeabi-v7a.apk", "microg-8.0.0-noicon-arm64-v8a.apk",
