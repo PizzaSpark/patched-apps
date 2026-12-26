@@ -2,7 +2,9 @@
 
 YouTube, YouTube Music, TikTok, X and Instagram, already patched and ready to install without root. New builds are made automatically when the patches update, and Obtainium can keep them updated on your phone.
 
-<a href="https://pizzaspark.github.io/patched-apps/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/PizzaSpark/patched-apps/main/docs/banner/phone.png"><img src="https://raw.githubusercontent.com/PizzaSpark/patched-apps/main/docs/banner/wide.png" alt="Open the download page"></picture></a>
+<a href="https://pizzaspark.github.io/patched-apps/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/PizzaSpark/patched-apps/main/docs/banner/phone.png"><img src="https://raw.githubusercontent.com/PizzaSpark/patched-apps/main/docs/banner/wide.png" alt="Your apps, but better."></picture></a>
+
+<a href="https://pizzaspark.github.io/patched-apps/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/PizzaSpark/patched-apps/main/docs/banner/visit-phone.png"><img src="https://raw.githubusercontent.com/PizzaSpark/patched-apps/main/docs/banner/visit-wide.png" alt="Visit the download page"></picture></a>
 
 ## Get the apps
 

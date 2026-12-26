@@ -49,6 +49,15 @@ p { margin-top: 6px; font-size: 16.5px; line-height: 1.35; color: #d5d9ea; max-w
 %(waves)s</svg>
 %(icon)s<div class="text"><b>%(name)s</b><p>%(about)s</p></div><div class="add">Add to Obtainium</div></div>"""
 
+VISIT = """<!doctype html><meta charset="utf-8"><style>
+@font-face { font-family: Figtree; src: url(%(font)s); font-weight: 300 900; }
+body { margin: 0; }
+div { height: 100vh; display: flex; align-items: center; justify-content: center; gap: .6em; border-radius: 26px; background: #2563eb;
+  color: #fff; font: 800 30px Figtree; letter-spacing: -.02em; }
+svg { width: 1em; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 700px) { div { font-size: 44px; border-radius: 40px; } }
+</style><div>Visit the download page<svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></div>"""
+
 SHAPES = ["M430 860C700 600 860 700 1010 430S1300 60 1440 30V860Z", "M650 860C860 690 980 760 1110 540S1340 270 1440 240V860Z",
           "M900 860C1010 770 1130 800 1240 650S1390 480 1440 455V860Z"]
 
@@ -85,6 +94,9 @@ def main():
                             f"--screenshot={HERE / name}.png", page.as_uri()], check=True, capture_output=True, timeout=60)
 
         jobs = [(HERE / "banner.html", "wide", (1280, 440)), (HERE / "banner.html", "phone", (640, 640))]
+        visit = Path(folder) / "visit.html"
+        visit.write_text(VISIT % {"font": (SITE / "fonts" / "figtree.woff2").as_uri()}, encoding="utf-8")
+        jobs += [(visit, "visit-wide", (860, 92)), (visit, "visit-phone", (640, 150))]
         for key, name, about, colors, color in cards():
             page = Path(folder) / f"{key}.html"
             page.write_text(CARD % {"font": (SITE / "fonts" / "figtree.woff2").as_uri(), "name": html.escape(name), "about": html.escape(about),
