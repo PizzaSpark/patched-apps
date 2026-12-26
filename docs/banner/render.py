@@ -58,6 +58,13 @@ svg { width: 1em; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: rou
 @media (max-width: 700px) { div { font-size: 44px; border-radius: 40px; } }
 </style><div>Visit the download page<svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></div>"""
 
+ADD = """<!doctype html><meta charset="utf-8"><style>
+@font-face { font-family: Figtree; src: url(%(font)s); font-weight: 300 900; }
+body { margin: 0; }
+div { height: 100vh; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 16px; background: #0e1226; border: 1.5px solid rgb(255 255 255 / .28); color: #fff; font: 600 19px Figtree; }
+@media (min-width: 500px) { div { font-size: 33px; border-radius: 26px; } }
+</style><div>Add to Obtainium</div>"""
+
 SHAPES = ["M430 860C700 600 860 700 1010 430S1300 60 1440 30V860Z", "M650 860C860 690 980 760 1110 540S1340 270 1440 240V860Z",
           "M900 860C1010 770 1130 800 1240 650S1390 480 1440 455V860Z"]
 
@@ -74,8 +81,8 @@ def tile(key):
 
 def cards():
     apps = json.loads((HERE.parents[1] / "apps.json").read_text(encoding="utf-8"))["apps"]
-    yield "obtainium", "First, get Obtainium", "The free app that installs these and keeps them updated.", ["#33246f", "#6750a4", "#a78bea"], "#6750a4"
-    yield "everything", "Get everything", "All the apps below in one tap, MicroG included.", ["#2f6bff", "#ff2e74", "#ffa63a"], "#000"
+    yield "obtainium", "Obtainium", "The free app that tells you when there's an update.", ["#33246f", "#6750a4", "#a78bea"], "#6750a4"
+    yield "everything", "Get everything", "All the apps above in one tap, MicroG included.", ["#2f6bff", "#ff2e74", "#ffa63a"], "#000"
     yield "microg", "Morphe MicroG", "Install this first for YouTube and YouTube Music.", ["#12604f", "#1f8a70", "#46c79f"], "#1f8a70"
     for key, app in apps.items():
         a, b, *rest = app.get("colors", ["#4f8a8b", "#f2b872"])
@@ -98,9 +105,12 @@ def main():
         visit = Path(folder) / "visit.html"
         visit.write_text(VISIT % {"font": (SITE / "fonts" / "figtree.woff2").as_uri()}, encoding="utf-8")
         jobs += [(visit, "visit-wide", (860, 92)), (visit, "visit-phone", (640, 150))]
+        add = Path(folder) / "add.html"
+        add.write_text(ADD % {"font": (SITE / "fonts" / "figtree.woff2").as_uri()}, encoding="utf-8")
+        jobs += [(add, "add-wide", (230, 52)), (add, "add-phone", (640, 96))]
         for key, name, about, colors, color in cards():
             page = Path(folder) / f"{key}.html"
-            page.write_text(CARD % {"font": (SITE / "fonts" / "figtree.woff2").as_uri(), "name": html.escape(name), "button": "Download" if key == "obtainium" else "Add to Obtainium", "about": html.escape(about),
+            page.write_text(CARD % {"font": (SITE / "fonts" / "figtree.woff2").as_uri(), "name": html.escape(name), "button": "Add to Obtainium" if key == "everything" else "Download APK", "about": html.escape(about),
                                     "waves": waves(colors), "tile": color, "icon": tile(key)}, encoding="utf-8")
             jobs += [(page, f"{key}-{size}", SIZES[size]) for size in SIZES]
         with ThreadPoolExecutor(3) as pool:

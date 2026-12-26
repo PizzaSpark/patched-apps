@@ -198,8 +198,9 @@ class Obtainium(unittest.TestCase):
     def test_readme_lists_microg_before_the_apps(self):
         app = {"key": "a", "name": "App", "patches_name": "P", "patches": "o/p", "installed_package": "x.y", "needs_microg": True}
         text = pages.readme_apps({"repo": "o/r", "apps": {"a": app}}, {})
-        self.assertLess(text.index("Add Morphe MicroG to"), text.index("Add App to"))
+        self.assertLess(text.index("Download Morphe MicroG"), text.index("Add App to"))
         self.assertNotIn("| --- |", text)
+        self.assertLess(text.index("Add App to"), text.index("Download Obtainium"))  # optional, so it comes last
 
     def test_microg_download_works_on_every_phone(self):
         names = ["microg-8.0.0-icon-arm64-v8a.apk", "microg-8.0.0-noicon.apk", "microg-8.0.0.apk"]

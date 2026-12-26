@@ -112,29 +112,54 @@ def button(config, key, link, label):
     return f'<a href="{html.escape(link)}">{image}</a>'
 
 
+def add_button(config, link, name):
+    """The smaller, optional button under a card."""
+    base = f"https://raw.githubusercontent.com/{config['repo']}/main/docs/banner/add"
+    return (f'<a href="{html.escape(link)}"><picture><source media="(max-width: 767px)" srcset="{base}-phone.png" width="640">'
+            f'<img src="{base}-wide.png" width="230" alt="Add {html.escape(name)} to Obtainium"></picture></a>')
+
+
+def by_phone(files):
+    """(processor, (url, size)) pairs, the file for most phones first."""
+    names = list(ABI_NAMES)
+    return sorted(files.items(), key=lambda f: names.index(f[0]) if f[0] in names else len(names))
+
+
 def readme_apps(config, current, microg=MICROG_PAGE):
-    """One card per app, not a table: GitHub shrinks buttons in table columns on phones."""
+    """One card per app, not a table: GitHub shrinks buttons in table columns on phones.
+
+    The card downloads the APK. Obtainium is a recommendation, never a requirement.
+    """
     apps = config["apps"]
-    parts = [button(config, "obtainium", OBTAINIUM, "Download Obtainium"),
-             button(config, "everything", deep_link("apps", everything(config)), "Add everything to Obtainium")]
+    parts = []
     needs = [a["name"] for a in apps.values() if a.get("needs_microg")]
     if needs:
         parts += ['<a name="morphe-microg"></a>',
-                  button(config, "microg", deep_link("app", microg_app()), "Add Morphe MicroG to Obtainium"),
+                  button(config, "microg", microg, "Download Morphe MicroG"),
+                  add_button(config, deep_link("app", microg_app()), "Morphe MicroG"),
                   f"**{' and '.join(needs)} won't open without it.** Older MicroG apps, such as ReVanced's or Vanced's, "
-                  "won't work, even if you already have one. The other apps don't need it.<br>"
-                  "By [Morphe](https://github.com/MorpheApp/MicroG-RE) · "
-                  f"[Download APK]({microg})"]
+                  "won't work, even if you already have one. The other apps don't need it. "
+                  "Made by [Morphe](https://github.com/MorpheApp/MicroG-RE)."]
     for key, app in apps.items():
         now = current.get(key)
         source = f"[{app['patches_name']}](https://github.com/{app['patches']})"
-        parts.append(button(config, key, deep_link("app", obtainium_app(config, app)), f"Add {app['name']} to Obtainium"))
+        add = add_button(config, deep_link("app", obtainium_app(config, app)), app["name"])
         if now:
-            files = " · ".join(f"[{ABI_NAMES.get(abi, abi).lower()}]({url})" for abi, (url, _) in sorted(now["files"].items()))
-            parts.append(f"**{app['name']}** [{now['version']}]({now['page']}) · {now['date']} · {source} patches {now['patches']}<br>"
-                         f"Download APK: {files}")
+            (_, (url, _)), *others = by_phone(now["files"])
+            older = "".join(f"<br>[Download for {ABI_NAMES.get(abi, abi).lower()}]({link})" for abi, (link, _) in others)
+            clash = f"**Uninstall the official {app['name']} app first.**<br>" if app["installed_package"] == app.get("package") else ""
+            parts += [button(config, key, url, f"Download {app['name']}"), add,
+                      f"{clash}Version [{now['version']}]({now['page']}) · {now['date']} · {source} patches {now['patches']}{older}"]
         else:
-            parts.append(f"**{app['name']}** · First build pending · {source} patches")
+            parts += [button(config, key, f"https://github.com/{config['repo']}/releases", app["name"]), add,
+                      f"**{app['name']}** · First build pending · {source} patches"]
+    parts += ["## Automatic updates (optional)",
+              "You don't need Obtainium, but we recommend it. The Play Store can't update patched apps, so without it "
+              "you'd have to come back here for each new version. Obtainium is a free, open-source app that:",
+              "- tells you when there's an update\n- picks the right file for your phone\n- downloads straight from this repository",
+              "Install it, then tap **Add to Obtainium** on the apps you want, or add them all at once.",
+              button(config, "obtainium", OBTAINIUM, "Download Obtainium"),
+              button(config, "everything", deep_link("apps", everything(config)), "Add everything to Obtainium")]
     return "\n\n".join(parts)
 
 
@@ -157,12 +182,12 @@ def paint(app):
 
 def card(config, key, app, now):
     e = html.escape
-    files, status = "", "First build is on its way"
+    files, older, status = "", "", "First build is on its way"
     if now:
-        order = sorted(now["files"].items(), key=lambda f: list(ABI_NAMES).index(f[0]) if f[0] in ABI_NAMES else 99)
-        files = "".join(f'<a class="button quiet" href="{e(url)}">Download APK'
-                        f'<span>{e(ABI_NAMES.get(abi, abi))}, {round(size / 10**6)}\u00a0MB</span></a>'
-                        for abi, (url, size) in order)
+        (abi, (url, size)), *others = by_phone(now["files"])
+        files = (f'<a class="button" href="{e(url)}">Download APK<span class="sr">: {e(app["name"])}</span>'
+                 f'<small>{round(size / 10**6)}\u00a0MB</small></a>')
+        older = "".join(f' <a href="{e(link)}">Download for {e(ABI_NAMES.get(abi, abi).lower())}</a>.' for abi, (link, _) in others)
         status = (f'<a href="{e(now["page"])}">{e(now["version"])}</a>, '
                   f'<time datetime="{e(now["date"])}">{date.fromisoformat(now["date"]):%d %b %Y}</time>')
     # Same package name as the official app, so Android refuses to replace one with the other.
@@ -172,9 +197,8 @@ def card(config, key, app, now):
     return f"""<li id="{e(key)}" class="glass" style="{paint(app)}">
 <div class="top"><span class="tile">{icon(key)}</span><div><h3>{e(app['name'])}</h3><p class="meta">{status}</p></div></div>
 <p>{e(app.get('about', ''))}</p>
-<p class="note">{e(note)}Patches by <a href="https://github.com/{e(app['patches'])}">{e(app['patches_name'])}</a>.</p>
-<div class="get"><a class="button" href="{e(deep_link('app', obtainium_app(config, app)))}">Add to Obtainium<span class="sr">: {e(app['name'])}</span></a>
-<div class="files">{files}</div></div></li>"""
+<p class="note">{e(note)}Patches by <a href="https://github.com/{e(app['patches'])}">{e(app['patches_name'])}</a>.{older}</p>
+<div class="get">{files}<a class="button quiet" href="{e(deep_link('app', obtainium_app(config, app)))}">Add to Obtainium<span class="sr">: {e(app['name'])}</span></a></div></li>"""
 
 
 def news(config, current):
@@ -195,7 +219,7 @@ def site(config, current, microg=MICROG_PAGE):
     page = (ROOT / "docs" / "site-template.html").read_text(encoding="utf-8")
     for name, value in {
         "cards": "\n".join(card(config, key, app, current.get(key)) for key, app in apps.items()),
-        "dock": dock, "news": news(config, current), "key": icon("microg"), "arrow": icon("obtainium"),
+        "dock": dock, "news": news(config, current), "key": icon("microg"),
         "obtainium": OBTAINIUM, "microg_apk": e(microg), "microg": e(deep_link("app", microg_app())),
         "all": e(deep_link("apps", everything(config))), "repo": e(config["repo"]),
     }.items():
