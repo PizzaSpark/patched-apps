@@ -195,6 +195,12 @@ class Obtainium(unittest.TestCase):
         self.assertNotRegex(link, r"[\s()\"|]")
         self.assertEqual(json.loads(unquote(link.split("obtainium://app/")[1])), app)
 
+    def test_microg_filter_picks_one_file_per_processor(self):
+        settings = json.loads(pages.microg_app()["additionalSettings"])
+        names = ["microg-8.0.0-icon-arm64-v8a.apk", "microg-8.0.0-icon-armeabi-v7a.apk", "microg-8.0.0-noicon-arm64-v8a.apk",
+                 "microg-8.0.0-noicon.apk", "microg-8.0.0.apk"]
+        self.assertEqual([n for n in names if re.search(settings["apkFilterRegEx"], n)], names[:2])
+
     def test_download_page_is_complete(self):
         now = {"version": "1.2.3", "patches": "1.0.0", "page": "https://example.com/p", "date": "2026-12-26",
                "files": {"arm64-v8a": ("https://example.com/a.apk", 5_000_000)}}
