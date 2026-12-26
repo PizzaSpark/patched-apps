@@ -83,38 +83,43 @@ def latest(config, releases):
     return result
 
 
-def button(link, name, label="Add_to", phone_width=260):
-    """A linked badge: normal size on computers, wide enough to tap easily on phones.
+def button(config, key, link, name):
+    """The app's card as one big button, or a plain badge if docs/banner/render.py hasn't drawn it yet.
 
-    READMEs can't use CSS, but GitHub keeps <source> with its media rule and width.
+    READMEs can't use CSS, but GitHub keeps <source> with its media rule, so phones get their own image.
     """
-    badge = f"https://img.shields.io/badge/{label}-Obtainium-6750A4?style=for-the-badge"
-    return (f'<a href="{html.escape(link)}"><picture><source media="(max-width: 767px)" srcset="{badge}" width="{phone_width}">'
-            f'<img src="{badge}" alt="Add {html.escape(name)} to Obtainium"></picture></a>')
+    label = f"Add {html.escape(name)} to Obtainium"
+    if (ROOT / "docs" / "banner" / f"{key}-wide.png").exists():
+        base = f"https://raw.githubusercontent.com/{config['repo']}/main/docs/banner/{key}"
+        image = (f'<picture><source media="(max-width: 767px)" srcset="{base}-phone.png">'
+                 f'<img src="{base}-wide.png" alt="{label}"></picture>')
+    else:
+        image = f'<img src="https://img.shields.io/badge/Add_to-Obtainium-6750A4?style=for-the-badge" alt="{label}">'
+    return f'<a href="{html.escape(link)}">{image}</a>'
 
 
 def readme_apps(config, current):
-    """One section per app, not a table: GitHub shrinks buttons in table columns on phones."""
+    """One card per app, not a table: GitHub shrinks buttons in table columns on phones."""
     apps = config["apps"]
-    parts = [button(deep_link("apps", everything(config)), "everything", "Add_everything_to", 320)]
+    parts = [button(config, "everything", deep_link("apps", everything(config)), "everything")]
     needs = [a["name"] for a in apps.values() if a.get("needs_microg")]
     if needs:
-        parts += ["### Morphe MicroG",
-                  f"**Install this first for {' and '.join(needs)}.** They won't open without it. "
-                  "Older MicroG apps, such as ReVanced's or Vanced's, won't work, even if you already have one. The other apps don't need it.",
-                  button(deep_link("app", microg_app()), "Morphe MicroG"),
+        parts += ['<a name="morphe-microg"></a>',
+                  button(config, "microg", deep_link("app", microg_app()), "Morphe MicroG"),
+                  f"**{' and '.join(needs)} won't open without it.** Older MicroG apps, such as ReVanced's or Vanced's, "
+                  "won't work, even if you already have one. The other apps don't need it.<br>"
                   "By [Morphe](https://github.com/MorpheApp/MicroG-RE) · "
                   "[Download APK](https://github.com/MorpheApp/MicroG-RE/releases/latest)"]
     for key, app in apps.items():
         now = current.get(key)
         source = f"[{app['patches_name']}](https://github.com/{app['patches']})"
-        parts += [f"### {app['name']}", button(deep_link("app", obtainium_app(config, app)), app["name"])]
+        parts.append(button(config, key, deep_link("app", obtainium_app(config, app)), app["name"]))
         if now:
             files = " · ".join(f"[{abi}]({url})" for abi, (url, _) in sorted(now["files"].items()))
-            parts.append(f"Version [{now['version']}]({now['page']}) · {now['date']}<br>"
-                         f"Patches: {source} {now['patches']}<br>Download APK: {files}")
+            parts.append(f"**{app['name']}** [{now['version']}]({now['page']}) · {now['date']} · {source} patches {now['patches']}<br>"
+                         f"Download APK: {files}")
         else:
-            parts.append(f"First build pending<br>Patches: {source}")
+            parts.append(f"**{app['name']}** · First build pending · {source} patches")
     return "\n\n".join(parts)
 
 

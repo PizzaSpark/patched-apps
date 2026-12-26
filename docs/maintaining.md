@@ -60,7 +60,7 @@ Everything is in `apps.json`:
 | `about` / `colors` | Description and colours on the download page: the first tints the card and icon, and an optional third replaces it on the icon. |
 | `enable` / `disable` | Patch names to add to, or remove from, the author's defaults. |
 
-For a new app, also add its key to the `app` list in `.github/workflows/build.yml` and its icon as `docs/site/icons/KEY.svg`. Get the certificate from a copy you trust, and compare it with a second source.
+For a new app, also add its key to the `app` list in `.github/workflows/build.yml` and its icon as `docs/site/icons/KEY.svg`. Then run `python docs/banner/render.py` to draw its README card (needs Edge or Chrome). Run it again whenever you change an app's name, description or colours. Get the certificate from a copy you trust, and compare it with a second source.
 
 ## Running it on your computer
 

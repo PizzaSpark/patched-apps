@@ -198,7 +198,7 @@ class Obtainium(unittest.TestCase):
     def test_readme_lists_microg_before_the_apps(self):
         app = {"key": "a", "name": "App", "patches_name": "P", "patches": "o/p", "installed_package": "x.y", "needs_microg": True}
         text = pages.readme_apps({"repo": "o/r", "apps": {"a": app}}, {})
-        self.assertLess(text.index("### Morphe MicroG"), text.index("### App"))
+        self.assertLess(text.index("Add Morphe MicroG to"), text.index("Add App to"))
         self.assertNotIn("| --- |", text)
 
     def test_microg_filter_picks_one_file_per_processor(self):
@@ -216,6 +216,9 @@ class Obtainium(unittest.TestCase):
         for key in CONFIG["apps"]:
             self.assertIn(f'id="{key}"', page)
             self.assertTrue(pages.icon(key), f"docs/site/icons/{key}.svg is missing")
+            for size in ("wide", "phone"):
+                image = pages.ROOT / "docs" / "banner" / f"{key}-{size}.png"
+                self.assertTrue(image.exists(), f"{image.name} is missing: run docs/banner/render.py")
 
 
 if __name__ == "__main__":
